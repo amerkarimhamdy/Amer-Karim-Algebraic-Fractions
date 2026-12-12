@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>عامر كريم · الكسور الجبرية</title>
+<meta name="description" content="الكسور الجبرية: تجزيب البسط والمقام، واختصار العامل المشترك، والقيم المستبعدة لـ x، وقيمة الكسر عند نقطة.">
+<meta name="author" content="Amer Karim">
+<style>
+  :root { --ink:#41404f; --dim:#82818f; --wine:#9c4a63; --olive:#6f8a3f; --line:rgba(180,160,170,.32); --glass:rgba(255,255,255,.62); }
+  * { box-sizing:border-box; }
+  body {
+    margin:0; color:var(--ink); line-height:1.75;
+    font-family:"Segoe UI", Tahoma, "Noto Naskh Arabic", system-ui, sans-serif;
+    background:
+      radial-gradient(760px 520px at 88% -8%, #f8e2e9 0%, rgba(248,226,233,0) 62%),
+      radial-gradient(680px 520px at 6% 12%, #eef3d9 0%, rgba(238,243,217,0) 60%),
+      radial-gradient(900px 700px at 50% 108%, #f4f7fb 0%, rgba(244,247,251,0) 65%),
+      linear-gradient(180deg, #fffdfe 0%, #faf7f8 52%, #f8faf5 100%);
+    background-attachment:fixed;
+  }
+  header { max-width:900px; margin:0 auto; padding:44px 20px 6px; text-align:center; }
+  h1 { margin:0 0 8px; font-size:26px; font-weight:600; }
+  h1 span { color:var(--wine); }
+  .sub { margin:0 auto; max-width:700px; color:var(--dim); font-size:14.5px; }
+  main { max-width:900px; margin:0 auto; padding:8px 20px 40px; }
+  .card {
+    background:var(--glass); border:1px solid rgba(255,255,255,.9); border-radius:22px;
+    padding:20px 22px; margin:18px 0; box-shadow:0 12px 34px rgba(155,130,140,.13);
+    backdrop-filter:blur(14px) saturate(1.15); -webkit-backdrop-filter:blur(14px) saturate(1.15);
+  }
+  .card h2 { margin:0 0 2px; font-size:18px; font-weight:600; }
+  .formula { margin:0 0 4px; color:var(--olive); font-size:15px; }
+  .card p.hint { margin:0 0 14px; color:var(--dim); font-size:13.5px; }
+  input[type=number] {
+    font-family:"Cascadia Mono", Consolas, "Courier New", monospace; font-size:15px; color:var(--ink);
+    background:rgba(255,255,255,.85); border:1px solid var(--line); border-radius:14px;
+    padding:9px 12px; width:84px; direction:ltr; text-align:left;
+  }
+  input[type=number]:focus { outline:2px solid rgba(156,74,99,.35); outline-offset:1px; }
+  .row { display:flex; flex-wrap:wrap; gap:10px 14px; align-items:center; }
+  .field { display:flex; align-items:center; gap:6px; font-size:14px; }
+  .ltr { direction:ltr; unicode-bidi:isolate; font-family:"Cascadia Mono", Consolas, "Courier New", monospace; }
+  .out { display:grid; gap:10px; grid-template-columns:1fr; margin-top:14px; }
+  @media (min-width:680px) { .out.four { grid-template-columns:repeat(4,1fr); } .out.three { grid-template-columns:repeat(3,1fr); } }
+  .cell { background:rgba(255,255,255,.72); border:1px solid var(--line); border-radius:14px; padding:10px 14px; }
+  .cell .k { color:var(--dim); font-size:12.5px; }
+  .cell .v { font-size:16px; color:#54484f; direction:ltr; text-align:left; font-family:"Cascadia Mono", Consolas, "Courier New", monospace; }
+  .cell .v b { color:var(--wine); font-weight:600; }
+  .msg { min-height:20px; font-size:13.5px; margin-top:10px; }
+  .msg.bad { color:#c2517a; }
+  .msg.good { color:#5f8f74; }
+  footer { max-width:900px; margin:0 auto; padding:0 20px 44px; color:var(--dim); font-size:12.5px; text-align:center; }
+  @media (max-width:520px) { h1 { font-size:21px; } .card { padding:16px; border-radius:18px; } input[type=number] { width:68px; } }
+</style>
+</head>
+<body>
+<header>
+  <h1>عامر كريم <span>· الكسور الجبرية</span></h1>
+  <p class="sub">البسط والمقام بيتجزّوا، والعامل المشترك بيتشال، والقيم اللي بتخلي المقام صفر بتفضل مستبعدة حتى بعد الاختصار.</p>
+</header>
+
+<main>
+  <section class="card">
+    <h2>١. الكسر</h2>
+    <p class="formula ltr">(a x² + b x + c) / (d x² + e x + f)</p>
+    <p class="hint">اكتب المعاملات الستة. الجذور لازم تكون أعداد صحيحة عشان التجزيب يطلع بسيط.</p>
+    <div class="row">
+      <span class="field"><label for="a">a</label><input type="number" id="a" value="1" step="1"></span>
+      <span class="field"><label for="b">b</label><input type="number" id="b" value="0" step="1"></span>
+      <span class="field"><label for="c">c</label><input type="number" id="c" value="-9" step="1"></span>
+      <span class="field"><label for="d">d</label><input type="number" id="d" value="1" step="1"></span>
+      <span class="field"><label for="e">e</label><input type="number" id="e" value="2" step="1"></span>
+      <span class="field"><label for="f">f</label><input type="number" id="f" value="-3" step="1"></span>
+    </div>
+    <div class="out four">
+      <div class="cell"><div class="k">البسط بعد التجزيب</div><div class="v" id="topOut">-</div></div>
+      <div class="cell"><div class="k">المقام بعد التجزيب</div><div class="v" id="botOut">-</div></div>
+      <div class="cell"><div class="k">العامل المشترك</div><div class="v" id="cancelOut">-</div></div>
+      <div class="cell"><div class="k">القيم المستبعدة</div><div class="v" id="excOut">-</div></div>
+    </div>
+    <div class="msg" id="msg1"></div>
+  </section>
+
+  <section class="card">
+    <h2>٢. الكسر بعد الاختصار</h2>
+    <p class="formula ltr">(x - r₁)(x - r₂) / (x - s₁)(x - s₂)</p>
+    <p class="hint">لو فيه عامل مشترك بيتشال، والباقي هو أبسط صورة للكسر.</p>
+    <div class="out three">
+      <div class="cell"><div class="k">أبسط صورة</div><div class="v" id="redOut">-</div></div>
+      <div class="cell"><div class="k">جذور البسط</div><div class="v" id="trOut">-</div></div>
+      <div class="cell"><div class="k">جذور المقام</div><div class="v" id="brOut">-</div></div>
+    </div>
+    <div class="msg" id="msg2"></div>
+  </section>
+
+  <section class="card">
+    <h2>٣. قيمة الكسر عند نقطة</h2>
+    <p class="formula ltr">value = top(x) / bottom(x)</p>
+    <p class="hint">لو النقطة دي بتخلي المقام صفر، الصفحة بترفض وتقول إن الكسر مش معرّف عندها.</p>
+    <div class="row">
+      <span class="field"><label for="xv">x</label><input type="number" id="xv" value="4" step="1"></span>
+    </div>
+    <div class="out four">
+      <div class="cell"><div class="k">قيمة الكسر</div><div class="v" id="valOut">-</div></div>
+      <div class="cell"><div class="k">البسط</div><div class="v" id="vTopOut">-</div></div>
+      <div class="cell"><div class="k">المقام</div><div class="v" id="vBotOut">-</div></div>
+      <div class="cell"><div class="k">x</div><div class="v" id="xOut">-</div></div>
+    </div>
+    <div class="msg" id="msg3"></div>
+  </section>
+</main>
+
+<footer>
+  كل الأرقام من <span class="ltr">lib.js</span>، نفس الملف اللي الاختبارات بتشتغل عليه · مشروع من <b>عامر كريم</b> · <span class="ltr">MIT</span>
+</footer>
+
+<script src="lib.js?v=20261212"></script>
+<script>
+(function () {
+  function $(id) { return document.getElementById(id); }
+  function iso(t) { return '\u2066' + t + '\u2069'; }
+  function fmt(v) {
+    if (v === null || v === undefined) return '—';
+    if (Object.is(v, -0)) v = 0;
+    if (v === 0) return '0';
+    if (Math.abs(v) >= 1e7 || Math.abs(v) < 1e-4) return v.toExponential(3);
+    return String(Number(v.toPrecision(6)));
+  }
+  function coefs() { return ['a', 'b', 'c', 'd', 'e', 'f'].map(function (id) { return Number($(id).value); }); }
+  function clear(ids, msgId, err) {
+    ids.forEach(function (id) { $(id).textContent = '-'; });
+    var n = $(msgId); n.textContent = err.message; n.className = 'msg bad';
+  }
+  function note(msgId, text) { var n = $(msgId); n.textContent = text; n.className = 'msg good'; }
+
+  function run12() {
+    var c = coefs();
+    var ids = ['topOut', 'botOut', 'cancelOut', 'excOut', 'redOut', 'trOut', 'brOut'];
+    try {
+      var r = AlgFrac.simplify(c[0], c[1], c[2], c[3], c[4], c[5]);
+      $('topOut').textContent = r.topText;
+      $('botOut').textContent = r.bottomText;
+      $('cancelOut').innerHTML = r.cancelled ? '<b>' + 'x ' + (r.cancelledRoot > 0 ? '- ' + r.cancelledRoot : '+ ' + (-r.cancelledRoot)) + '</b>' : 'مفيش';
+      $('excOut').textContent = r.excluded.join(', ');
+      $('redOut').textContent = r.cancelled ? r.reducedText : r.topText + ' / ' + r.bottomText;
+      $('trOut').textContent = r.topRoots.join(', ');
+      $('brOut').textContent = r.bottomRoots.join(', ');
+      var m1 = $('msg1'), m2 = $('msg2');
+      m1.className = 'msg good';
+      m1.textContent = r.cancelled
+        ? 'البسط بيتجزّب ' + iso(r.topText) + ' والمقام ' + iso(r.bottomText) + '، وفيه عامل مشترك ' + iso('x ' + (r.cancelledRoot > 0 ? '- ' + r.cancelledRoot : '+ ' + (-r.cancelledRoot))) + ' بيتشال.'
+        : 'البسط ' + iso(r.topText) + ' والمقام ' + iso(r.bottomText) + '، ومفيش عامل مشترك يتشال.';
+      m2.className = 'msg good';
+      m2.textContent = 'القيم المستبعدة ' + iso(r.excluded.join(', ')) + '، والكسر مش معرّف عندهم لأن المقام الأصلي بيبقى صفر.';
+    } catch (e) { clear(ids, 'msg1', e); $('msg2').textContent = ''; $('msg2').className = 'msg'; }
+  }
+
+  function run3() {
+    try {
+      var c = coefs();
+      var v = AlgFrac.valueAt(c[0], c[1], c[2], c[3], c[4], c[5], Number($('xv').value));
+      $('valOut').innerHTML = '<b>' + fmt(v.value) + '</b>';
+      $('vTopOut').textContent = fmt(v.top);
+      $('vBotOut').textContent = fmt(v.bottom);
+      $('xOut').textContent = fmt(Number($('xv').value));
+      note('msg3', 'عند ' + iso('x = ' + fmt(Number($('xv').value))) + ' البسط ' + iso(fmt(v.top)) + ' والمقام ' + iso(fmt(v.bottom)) + '، فقيمة الكسر ' + iso(fmt(v.value)) + '.');
+    } catch (e) { clear(['valOut', 'vTopOut', 'vBotOut', 'xOut'], 'msg3', e); }
+  }
+
+  function all() { run12(); run3(); }
+  ['a', 'b', 'c', 'd', 'e', 'f', 'xv'].forEach(function (id) { $(id).addEventListener('input', all); });
+  all();
+})();
+</script>
+</body>
+</html>
