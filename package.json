@@ -1,0 +1,10 @@
+{
+  "name": "amer-karim-algebraic-fractions",
+  "version": "1.0.0",
+  "description": "Algebraic fractions in Arabic: factoring the top and the bottom, cancelling the common factor, and the values of x that stay excluded",
+  "main": "lib.js",
+  "scripts": { "test": "node --test" },
+  "keywords": ["maths", "algebra", "fractions", "factorising", "arabic", "thanawiya"],
+  "author": "Amer Karim",
+  "license": "MIT"
+}
